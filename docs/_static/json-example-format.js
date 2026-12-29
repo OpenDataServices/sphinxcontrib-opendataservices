@@ -16,7 +16,11 @@
               json = json[0]
           }
           $(this).html(renderjson.set_show_to_level(1).set_max_string_length(100).set_default_open(expand)(json))
-          if($(this).siblings(".selection-container").length === 0) { // NEED TO FIX THE CODE HERE. MOVE THINGS INTO THE PARENT CLASS CORRECTLY!
+          var container = $(this).prev(".selection-container").has(".expandjson")
+          if(container.length === 0) {
+              if(!$(this).next().is(".expandjson")) {
+                  return
+              }
               id = Math.floor(5 * (Math.random() % 1));
               $(this).wrap("<div class='selection-container'></div>")
               $(this).parent().prepend(
@@ -27,7 +31,6 @@
                    }))
               $(this).siblings("select").append($("<option></option>").attr("value",filename).text(filename.replace("file-",""))) 
           } else {   
-              container = $(this).siblings(".selection-container")
               $(this).detach().appendTo(container)
               $(this).siblings("select").append($("<option></option>").attr("value",filename).text(filename.replace("file-",""))) 
               $(this).hide()
